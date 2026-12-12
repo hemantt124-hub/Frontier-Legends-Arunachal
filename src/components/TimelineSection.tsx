@@ -1,5 +1,7 @@
 "use client";
 
+import { href } from "@/lib/path";
+
 import { useEffect, useRef, useState } from "react";
 import { primaryNav, timeline } from "@/content/approved";
 import { Placeholder } from "./Placeholder";
@@ -131,7 +133,7 @@ export function TimelineSection() {
               </div>
 
               <a
-                href={`/timeline/${era.slug}`}
+                href={href(`/timeline/${era.slug}`)}
                 className="group mt-10 inline-flex items-center gap-4 border border-ivory/25 px-5 py-3 text-sm uppercase tracking-[0.16em] text-ivory transition-colors hover:border-gold hover:bg-gold hover:text-charcoal"
               >
                 Open chapter
@@ -140,7 +142,7 @@ export function TimelineSection() {
             </Reveal>
 
             <Reveal delay={150} className="lg:col-span-7">
-              <a href={`/timeline/${era.slug}`} className="group block overflow-hidden" aria-label={`${era.title}, open chapter`}>
+              <a href={href(`/timeline/${era.slug}`)} className="group block overflow-hidden" aria-label={`${era.title}, open chapter`}>
                 <div className="transition-transform duration-[1400ms] ease-out group-hover:scale-[1.03]">
                   <Placeholder
                     kind={i % 2 ? "Documentary preview" : "Archival photograph"}

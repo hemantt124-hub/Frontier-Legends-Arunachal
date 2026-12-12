@@ -1,5 +1,7 @@
 "use client";
 
+import { href } from "@/lib/path";
+
 import { useMemo, useState } from "react";
 import { people, primaryNav, type PeopleCategory } from "@/content/approved";
 import { placeholderPeople } from "@/content/demo";
@@ -74,7 +76,7 @@ export function PeopleSection() {
               className="anim-fade"
               style={{ animationDelay: `${Math.min(i, 12) * 40}ms`, animationDuration: "700ms" }}
             >
-              <a href={`/people/${p.id}`} className="group block">
+              <a href={href(`/people/${p.id}`)} className="group block">
                 <div className="relative aspect-[3/4] overflow-hidden bg-[#201e1a] ring-1 ring-ivory/10">
                   {/* Archival portrait mat: sepia ground, oval mount, no figure drawn */}
                   <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,#3a3127,#1c1915_75%)] transition-transform duration-[1200ms] group-hover:scale-105" />

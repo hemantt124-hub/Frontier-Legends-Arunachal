@@ -1,3 +1,4 @@
+import { href } from "@/lib/path";
 import { primaryNav, sourcesResearch } from "@/content/approved";
 import { Reveal } from "./Reveal";
 import { SectionLabel } from "./SectionLabel";
@@ -16,7 +17,7 @@ export function SourcesSection() {
             </h2>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-charcoal/80">{sourcesResearch.subheader}</p>
             <a
-              href="/sources-research"
+              href={href("/sources-research")}
               className="mt-10 inline-flex items-center gap-4 bg-forest px-6 py-3.5 text-sm uppercase tracking-[0.16em] text-ivory transition-colors hover:bg-brown"
             >
               {primaryNav[4].label} <span aria-hidden>→</span>
@@ -27,7 +28,7 @@ export function SourcesSection() {
             {sourcesResearch.contains.map((item, i) => (
               <Reveal as="li" key={item} delay={i * 60} className="border-b border-charcoal/20">
                 <a
-                  href={`/sources-research#${anchors[i]}`}
+                  href={href(`/sources-research#${anchors[i]}`)}
                   className="group grid grid-cols-[3rem_1fr_auto] items-baseline gap-4 py-6 transition-colors hover:bg-charcoal/[0.04] md:py-7"
                 >
                   <span className="font-mono text-xs text-brown">{String(i + 1).padStart(2, "0")}</span>

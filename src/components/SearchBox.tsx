@@ -1,5 +1,7 @@
 "use client";
 
+import { href } from "@/lib/path";
+
 import { useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { searchArchive, type SearchRecord } from "@/content/searchIndex";
 
@@ -34,7 +36,7 @@ export function SearchBox({ size = "lg", autoFocus = false }: { size?: "lg" | "m
 
   const go = (r: SearchRecord) => {
     setOpen(false);
-    window.location.href = r.href;
+    window.location.href = href(r.href);
   };
 
   const big = size === "lg";

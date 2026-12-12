@@ -1,5 +1,7 @@
 "use client";
 
+import { href } from "@/lib/path";
+
 import { useEffect, useRef, useState } from "react";
 import { hero } from "@/content/approved";
 import { heroMedia } from "@/content/demo";
@@ -138,7 +140,7 @@ export function Hero() {
 
       {/* Bottom bar: scroll cue + media controls / asset note */}
       <div className="relative z-10 mx-auto flex w-full max-w-[1440px] items-end justify-between px-5 pb-8 md:px-10">
-        <a href="#timeline" className="group flex flex-col items-center gap-3 text-ivory/60 hover:text-ivory" aria-label="Scroll to Timeline">
+        <a href={href("#timeline")} className="group flex flex-col items-center gap-3 text-ivory/60 hover:text-ivory" aria-label="Scroll to Timeline">
           <span className="font-mono text-[10px] uppercase tracking-[0.3em]">Scroll</span>
           <span className="relative h-14 w-px overflow-hidden bg-ivory/20">
             <span className="anim-cue absolute inset-x-0 top-0 h-1/2 bg-gold" />

@@ -1,3 +1,4 @@
+import { href } from "@/lib/path";
 import { hero, primaryNav } from "@/content/approved";
 import { Mark } from "./SiteHeader";
 
@@ -7,14 +8,14 @@ export function SiteFooter() {
       {/* Contextual links to the archive + search routes (outside the approved primary navigation) */}
       <div className="border-b border-ivory/10">
         <div className="mx-auto grid max-w-[1440px] gap-px px-5 md:grid-cols-2 md:px-10">
-          <a href="/archive" className="group flex items-center justify-between py-8 md:pr-10">
+          <a href={href("/archive")} className="group flex items-center justify-between py-8 md:pr-10">
             <span>
               <span className="block font-mono text-[10px] uppercase tracking-[0.22em] text-gold">/archive</span>
               <span className="mt-2 block font-display text-3xl">Video archive</span>
             </span>
             <span aria-hidden className="text-2xl text-gold transition-transform group-hover:translate-x-1">→</span>
           </a>
-          <a href="/search" className="group flex items-center justify-between border-t border-ivory/10 py-8 md:border-l md:border-t-0 md:pl-10">
+          <a href={href("/search")} className="group flex items-center justify-between border-t border-ivory/10 py-8 md:border-l md:border-t-0 md:pl-10">
             <span>
               <span className="block font-mono text-[10px] uppercase tracking-[0.22em] text-gold">/search</span>
               <span className="mt-2 block font-display text-3xl">Advanced search</span>
@@ -33,7 +34,7 @@ export function SiteFooter() {
           <ul className="grid grid-cols-2 gap-x-12 gap-y-3 text-sm text-ivory/70">
             {primaryNav.map((n) => (
               <li key={n.label}>
-                <a href={n.href} className="hover:text-gold">
+                <a href={href(n.href)} className="hover:text-gold">
                   {n.label}
                 </a>
               </li>

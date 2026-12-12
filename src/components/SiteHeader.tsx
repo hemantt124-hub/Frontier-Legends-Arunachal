@@ -1,5 +1,7 @@
 "use client";
 
+import { href } from "@/lib/path";
+
 import { useEffect, useState } from "react";
 import { hero, primaryNav } from "@/content/approved";
 import { SearchBox } from "./SearchBox";
@@ -54,7 +56,7 @@ export function SiteHeader() {
           Skip to content
         </a>
         <div className="mx-auto flex h-18 max-w-[1440px] items-center justify-between gap-6 px-5 md:px-10">
-          <a href="/" className="flex items-center gap-3 text-gold" aria-label={hero.headline}>
+          <a href={href("/")} className="flex items-center gap-3 text-gold" aria-label={hero.headline}>
             <Mark />
             <span className="hidden max-w-[15rem] font-display text-[15px] leading-tight text-ivory xl:block">{hero.headline}</span>
           </a>
@@ -64,7 +66,7 @@ export function SiteHeader() {
               {primaryNav.map((n) => (
                 <li key={n.label}>
                   <a
-                    href={n.anchor}
+                    href={href(n.anchor)}
                     className="group relative py-2 text-[13px] font-medium uppercase tracking-[0.16em] text-ivory/80 transition-colors hover:text-ivory"
                   >
                     {n.label}
@@ -108,7 +110,7 @@ export function SiteHeader() {
             <ul>
               {primaryNav.map((n) => (
                 <li key={n.label} className="border-b border-ivory/10">
-                  <a href={n.anchor} onClick={() => setMenu(false)} className="block py-4 font-display text-2xl text-ivory">
+                  <a href={href(n.anchor)} onClick={() => setMenu(false)} className="block py-4 font-display text-2xl text-ivory">
                     {n.label}
                   </a>
                 </li>

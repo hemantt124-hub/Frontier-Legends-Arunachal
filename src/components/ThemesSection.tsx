@@ -1,3 +1,4 @@
+import { href } from "@/lib/path";
 import { primaryNav, themes } from "@/content/approved";
 import { Placeholder } from "./Placeholder";
 import { Reveal } from "./Reveal";
@@ -22,7 +23,7 @@ export function ThemesSection() {
               {themes.header}
             </h2>
           </div>
-          <a href="/themes" className="shrink-0 font-mono text-[11px] uppercase tracking-[0.22em] text-ivory/60 underline decoration-gold/50 underline-offset-8 hover:text-ivory">
+          <a href={href("/themes")} className="shrink-0 font-mono text-[11px] uppercase tracking-[0.22em] text-ivory/60 underline decoration-gold/50 underline-offset-8 hover:text-ivory">
             All {primaryNav[1].label} →
           </a>
         </Reveal>
@@ -31,7 +32,7 @@ export function ThemesSection() {
         <ul className="mt-16 grid gap-4 lg:grid-cols-12 lg:grid-rows-[auto_auto_auto]">
           {themes.priority.map((t, i) => (
             <Reveal as="li" key={t.slug} delay={i * 90} className={`relative ${bento[i]}`}>
-              <a href={`/themes/${t.slug}`} className="group absolute inset-0 block overflow-hidden">
+              <a href={href(`/themes/${t.slug}`)} className="group absolute inset-0 block overflow-hidden">
                 <div className="absolute inset-0 transition-transform duration-[1600ms] ease-out group-hover:scale-[1.05]">
                   <Placeholder kind="Archival image / video thumbnail" className="h-full w-full" showMeta={false} />
                 </div>
@@ -61,7 +62,7 @@ export function ThemesSection() {
         <ul className="mt-4 grid border-l border-t border-ivory/12 sm:grid-cols-2 lg:grid-cols-4">
           {themes.standard.map((t, i) => (
             <Reveal as="li" key={t.slug} delay={(i % 4) * 70} className="border-b border-r border-ivory/12">
-              <a href={`/themes/${t.slug}`} className="group flex h-full min-h-[170px] flex-col justify-between p-6 transition-colors hover:bg-ivory/[0.04]">
+              <a href={href(`/themes/${t.slug}`)} className="group flex h-full min-h-[170px] flex-col justify-between p-6 transition-colors hover:bg-ivory/[0.04]">
                 <span className="font-mono text-[11px] text-ivory/40">{String(i + 5).padStart(2, "0")}</span>
                 <span className="flex items-end justify-between gap-4">
                   <span className="font-display text-2xl leading-tight text-ivory">{t.title}</span>

@@ -1,5 +1,7 @@
 "use client";
 
+import { href } from "@/lib/path";
+
 import { useState } from "react";
 import { places, primaryNav } from "@/content/approved";
 import { placeholderPlaces } from "@/content/demo";
@@ -126,7 +128,7 @@ export function PlacesSection() {
                 <dd>pending</dd>
               </dl>
               <a
-                href={`/places/${selected?.id ?? ""}`}
+                href={href(`/places/${selected?.id ?? ""}`)}
                 tabIndex={selected ? 0 : -1}
                 className="mt-auto inline-flex items-center justify-between border border-ivory/25 px-5 py-3 text-sm uppercase tracking-[0.16em] text-ivory hover:border-gold hover:bg-gold hover:text-charcoal"
               >
@@ -140,7 +142,7 @@ export function PlacesSection() {
         <ul className="mt-4 grid gap-2 sm:hidden">
           {placeholderPlaces.map((p) => (
             <li key={p.id}>
-              <a href={`/places/${p.id}`} className="flex items-center justify-between border border-ivory/15 px-4 py-3 text-ivory/85">
+              <a href={href(`/places/${p.id}`)} className="flex items-center justify-between border border-ivory/15 px-4 py-3 text-ivory/85">
                 {p.label} <span aria-hidden className="text-gold">→</span>
               </a>
             </li>
