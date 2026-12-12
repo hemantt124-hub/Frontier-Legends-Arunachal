@@ -4,7 +4,7 @@ Interactive digital archive website for Arunachal Tourism. Full brief, including
 
 ## Live preview
 
-https://hemantt124-hub.github.io/frontier-legends-arunachal/
+https://hemantt124-hub.github.io/Frontier-Legends-Arunachal/
 
 To update it: `npm run build:pages`, then push the contents of `out/` to the `gh-pages` branch.
 
