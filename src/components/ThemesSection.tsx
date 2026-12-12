@@ -1,6 +1,7 @@
 import { href } from "@/lib/path";
 import { primaryNav, themes } from "@/content/approved";
-import { Placeholder } from "./Placeholder";
+import { src, srcSet, standardThemeImages, themeImages } from "@/content/media";
+import { Credit } from "./Credit";
 import { Reveal } from "./Reveal";
 import { SectionLabel } from "./SectionLabel";
 
@@ -33,14 +34,22 @@ export function ThemesSection() {
           {themes.priority.map((t, i) => (
             <Reveal as="li" key={t.slug} delay={i * 90} className={`relative ${bento[i]}`}>
               <a href={href(`/themes/${t.slug}`)} className="group absolute inset-0 block overflow-hidden">
-                <div className="absolute inset-0 transition-transform duration-[1600ms] ease-out group-hover:scale-[1.05]">
-                  <Placeholder kind="Archival image / video thumbnail" className="h-full w-full" showMeta={false} />
+                <div className="absolute inset-0 transition-transform duration-[1600ms] ease-out group-hover:scale-[1.06]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={src(themeImages[t.slug], 1400)}
+                    srcSet={srcSet(themeImages[t.slug])}
+                    sizes="(min-width: 1024px) 60vw, 100vw"
+                    alt=""
+                    loading="lazy"
+                    className="h-full w-full object-cover sepia-[.35] transition-[filter] duration-700 group-hover:sepia-0"
+                  />
                 </div>
                 <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/55 to-transparent" />
                 <div className="relative flex h-full flex-col justify-between p-6 md:p-9">
                   <div className="flex items-start justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
                     <span>Priority theme · {String(i + 1).padStart(2, "0")}</span>
-                    <span className="text-ivory/40">Placeholder media</span>
+
                   </div>
                   <div>
                     <h3 className={`font-display font-medium leading-[1.02] text-ivory ${i === 0 ? "text-[clamp(2.2rem,4vw,3.8rem)]" : "text-[clamp(1.8rem,2.6vw,2.5rem)]"}`}>
@@ -51,6 +60,7 @@ export function ThemesSection() {
                       <span className="h-px w-8 bg-current transition-all duration-500 group-hover:w-14" />
                       Explore
                     </span>
+                    <Credit image={themeImages[t.slug]} link={false} className="mt-5 text-ivory/40" />
                   </div>
                 </div>
               </a>
@@ -62,9 +72,19 @@ export function ThemesSection() {
         <ul className="mt-4 grid border-l border-t border-ivory/12 sm:grid-cols-2 lg:grid-cols-4">
           {themes.standard.map((t, i) => (
             <Reveal as="li" key={t.slug} delay={(i % 4) * 70} className="border-b border-r border-ivory/12">
-              <a href={href(`/themes/${t.slug}`)} className="group flex h-full min-h-[170px] flex-col justify-between p-6 transition-colors hover:bg-ivory/[0.04]">
-                <span className="font-mono text-[11px] text-ivory/40">{String(i + 5).padStart(2, "0")}</span>
-                <span className="flex items-end justify-between gap-4">
+              <a href={href(`/themes/${t.slug}`)} className="group relative flex h-full min-h-[170px] flex-col justify-between overflow-hidden p-6 transition-colors hover:bg-ivory/[0.04]">
+                {standardThemeImages[t.slug] && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={src(standardThemeImages[t.slug], 800)}
+                    alt=""
+                    aria-hidden
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full scale-110 object-cover opacity-0 transition-all duration-700 group-hover:scale-100 group-hover:opacity-35"
+                  />
+                )}
+                <span className="relative font-mono text-[11px] text-ivory/40">{String(i + 5).padStart(2, "0")}</span>
+                <span className="relative flex items-end justify-between gap-4">
                   <span className="font-display text-2xl leading-tight text-ivory">{t.title}</span>
                   <span aria-hidden className="text-gold opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100">→</span>
                 </span>

@@ -5,69 +5,9 @@ import { href } from "@/lib/path";
 import { useEffect, useRef, useState } from "react";
 import { hero } from "@/content/approved";
 import { heroMedia } from "@/content/demo";
+import { heroImage, src, srcSet } from "@/content/media";
+import { Credit } from "./Credit";
 import { SearchBox } from "./SearchBox";
-
-/** Deterministic ridge line for the illustrated fallback backdrop. */
-function ridge(seed: number, base: number, amp: number, w = 1600, h = 900) {
-  const pts: string[] = [];
-  for (let x = 0; x <= w; x += 20) {
-    const t = x / w;
-    const y =
-      base -
-      amp *
-        (0.55 * Math.sin(t * 6.2 + seed) +
-          0.3 * Math.sin(t * 13.7 + seed * 2.1) +
-          0.15 * Math.sin(t * 31 + seed * 3.3)) -
-      amp * 0.4 * Math.exp(-((t - 0.3 - seed * 0.05) ** 2) / 0.02);
-    pts.push(`${x},${y.toFixed(1)}`);
-  }
-  return `M0,${h} L${pts.join(" L")} L${w},${h} Z`;
-}
-
-const layers = [
-  { d: ridge(0.4, 430, 90), fill: "#2b3f37", op: 0.55 },
-  { d: ridge(1.7, 520, 80), fill: "#22362f", op: 0.75 },
-  { d: ridge(2.9, 610, 70), fill: "#1b2c26", op: 0.9 },
-  { d: ridge(4.2, 700, 55), fill: "#151f1b", op: 1 },
-  { d: ridge(5.5, 800, 40), fill: "#111713", op: 1 },
-];
-
-function Backdrop() {
-  return (
-    <div aria-hidden className="absolute inset-0 overflow-hidden">
-      <div className="anim-slowzoom absolute inset-0">
-        <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" className="h-full w-full">
-          <defs>
-            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#0f1512" />
-              <stop offset=".55" stopColor="#1d2e28" />
-              <stop offset=".8" stopColor="#4a4a37" />
-            </linearGradient>
-            <radialGradient id="sun" cx=".68" cy=".46" r=".35">
-              <stop offset="0" stopColor="#b69a60" stopOpacity=".45" />
-              <stop offset="1" stopColor="#b69a60" stopOpacity="0" />
-            </radialGradient>
-            <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#eae1ce" stopOpacity="0" />
-              <stop offset=".5" stopColor="#eae1ce" stopOpacity=".09" />
-              <stop offset="1" stopColor="#eae1ce" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <rect width="1600" height="900" fill="url(#sky)" />
-          <rect width="1600" height="900" fill="url(#sun)" />
-          {layers.map((l, i) => (
-            <g key={i}>
-              <path d={l.d} fill={l.fill} opacity={l.op} />
-              {i < 3 && <rect y={380 + i * 95} width="1600" height="120" fill="url(#mist)" />}
-            </g>
-          ))}
-        </svg>
-      </div>
-      {/* Drifting mist band */}
-      <div className="anim-drift absolute -inset-x-[10%] top-[48%] h-40 bg-[radial-gradient(ellipse_at_center,rgba(234,225,206,0.10),transparent_70%)] blur-2xl" />
-    </div>
-  );
-}
 
 export function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -114,7 +54,21 @@ export function Hero() {
         // eslint-disable-next-line @next/next/no-img-element
         <img src={heroMedia.posterSrc} alt="" className="absolute inset-0 h-full w-full object-cover" />
       ) : (
-        <Backdrop />
+        <div aria-hidden className="absolute inset-0 overflow-hidden">
+          {/* Illustrative stock photograph until the approved hero film is supplied */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={src(heroImage, 2200)}
+            srcSet={srcSet(heroImage)}
+            sizes="100vw"
+            alt=""
+            fetchPriority="high"
+            className="anim-slowzoom absolute inset-0 h-full w-full object-cover"
+            style={{ filter: "saturate(0.75) brightness(0.8)" }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-charcoal/90 via-charcoal/55 to-charcoal/10" />
+          <div className="anim-drift absolute -inset-x-[10%] top-[48%] h-40 bg-[radial-gradient(ellipse_at_center,rgba(234,225,206,0.10),transparent_70%)] blur-2xl" />
+        </div>
       )}
 
       {/* Cinematic vignette + letterbox shading */}
@@ -157,9 +111,10 @@ export function Hero() {
             {playing ? "Pause" : "Play"} · Muted
           </button>
         ) : (
-          <p className="max-w-[16rem] text-right font-mono text-[10px] uppercase leading-relaxed tracking-[0.18em] text-ivory/45">
-            Placeholder backdrop · approved hero film to be supplied
-          </p>
+          <div className="max-w-[22rem] text-right text-ivory/50">
+            <Credit image={heroImage} />
+            <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-ivory/35">Approved hero film to be supplied</p>
+          </div>
         )}
       </div>
     </section>
