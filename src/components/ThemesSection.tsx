@@ -46,6 +46,7 @@ export function ThemesSection() {
                   />
                 </div>
                 <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/55 to-transparent" />
+                <div aria-hidden className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-charcoal/70 to-transparent" />
                 <div className="relative flex h-full flex-col justify-between p-6 md:p-9">
                   <div className="flex items-start justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
                     <span>Priority theme · {String(i + 1).padStart(2, "0")}</span>

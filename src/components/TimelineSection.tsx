@@ -262,15 +262,16 @@ export function TimelineSection() {
             </div>
           </div>
 
+          <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 hidden w-[38%] bg-gradient-to-l from-charcoal/85 via-charcoal/50 to-transparent xl:block" />
           {/* Era index (desktop): every chapter at a glance, clickable */}
-          <ol className="absolute right-10 top-1/2 z-10 hidden -translate-y-1/2 space-y-3 text-right xl:block" aria-label="Eras">
+          <ol className="absolute right-10 top-1/2 z-10 hidden -translate-y-1/2 space-y-3 text-right [text-shadow:0_1px_10px_rgba(0,0,0,0.9)] xl:block" aria-label="Eras">
             {eras.map((e, i) => (
               <li key={e.slug}>
                 <button
                   type="button"
                   onClick={() => goTo(i)}
                   aria-current={i === active ? "step" : undefined}
-                  className={`group ml-auto flex items-center justify-end gap-3 transition-all duration-500 ${i === active ? "text-ivory" : "text-ivory/40 hover:text-ivory/80"}`}
+                  className={`group ml-auto flex items-center justify-end gap-3 transition-all duration-500 ${i === active ? "text-ivory" : "text-ivory/60 hover:text-ivory"}`}
                 >
                   <span className={`font-display transition-all duration-500 ${i === active ? "text-xl" : "text-base"}`}>{e.title}</span>
                   <span className={`h-px transition-all duration-500 ${i === active ? "w-10 bg-gold" : "w-4 bg-ivory/30 group-hover:w-6"}`} />
