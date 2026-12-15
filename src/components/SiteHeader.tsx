@@ -24,7 +24,7 @@ export function Logo({ size = "lg" }: { size?: "lg" | "sm" }) {
     <a href={href("/")} className="group flex items-center gap-3 text-gold" aria-label={`${brand.name}: ${brand.tagline}, home`}>
       <Mark className={`${lg ? "h-8 w-8 md:h-11 md:w-11" : "h-8 w-8"} shrink-0 transition-transform duration-700 group-hover:rotate-[20deg]`} />
       <span className="flex flex-col leading-none">
-        <span className={`font-display font-medium tracking-[0.02em] text-ivory ${lg ? "text-xl md:text-[1.9rem]" : "text-lg"}`}>{brand.name}</span>
+        <span className={`font-display font-medium tracking-[0.02em] text-ivory ${lg ? "text-xl md:text-[1.9rem]" : "hidden text-lg 2xl:block"}`}>{brand.name}</span>
         {lg && (
           <span className="mt-1.5 hidden font-mono text-[10px] uppercase tracking-[0.32em] text-gold/80 sm:block">{brand.tagline}</span>
         )}
@@ -123,7 +123,7 @@ export function SiteHeader() {
         {/* Row 1: logo (centred). Collapses on scroll on desktop. */}
         <div
           className={`grid overflow-hidden transition-[grid-template-rows,opacity] duration-500 ease-out ${
-            compact ? "grid-rows-[0fr] opacity-0 max-lg:grid-rows-[1fr] max-lg:opacity-100" : "grid-rows-[1fr] opacity-100"
+            compact ? "grid-rows-[0fr] opacity-0 max-xl:grid-rows-[1fr] max-xl:opacity-100" : "grid-rows-[1fr] opacity-100"
           }`}
         >
           <div className="min-h-0">
@@ -131,7 +131,7 @@ export function SiteHeader() {
               {/* Mobile menu button */}
               <button
                 type="button"
-                className="absolute left-5 border border-ivory/20 p-2 text-ivory lg:hidden"
+                className="absolute left-5 border border-ivory/20 p-2 text-ivory md:left-10 xl:hidden"
                 aria-expanded={menuOpen}
                 aria-controls="mobile-nav"
                 aria-label="Menu"
@@ -158,7 +158,7 @@ export function SiteHeader() {
         </div>
 
         {/* Row 2: menu (desktop) */}
-        <nav aria-label="Primary" className={`hidden border-t transition-colors duration-500 lg:block ${solid ? "border-transparent" : "border-ivory/10"}`}>
+        <nav aria-label="Primary" className={`hidden border-t transition-colors duration-500 xl:block ${solid ? "border-transparent" : "border-ivory/10"}`}>
           <div className="relative mx-auto flex h-14 max-w-[1440px] items-center justify-center px-10">
             {/* Small logo + search appear here once the logo row has collapsed */}
             <div className={`absolute left-10 transition-all duration-500 ${compact ? "translate-x-0 opacity-100" : "pointer-events-none -translate-x-3 opacity-0"}`}>
@@ -170,10 +170,10 @@ export function SiteHeader() {
                 const active = item.section && item.section === current;
                 if (item.highlight) {
                   return (
-                    <li key={item.label} className="ml-4">
+                    <li key={item.label} className="ml-2 2xl:ml-4">
                       <a
                         {...linkProps(item)}
-                        className="group flex items-center gap-2 border border-gold px-5 py-2 text-[12px] font-semibold uppercase tracking-[0.2em] text-gold transition-colors hover:bg-gold hover:text-charcoal"
+                        className="group flex items-center gap-2 whitespace-nowrap border border-gold px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.12em] 2xl:px-5 2xl:tracking-[0.2em] text-gold transition-colors hover:bg-gold hover:text-charcoal"
                       >
                         {item.label}
                         <ExternalIcon className="h-3 w-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -187,7 +187,7 @@ export function SiteHeader() {
                     <a
                       {...linkProps(item)}
                       aria-current={active ? "location" : undefined}
-                      className={`group relative block px-4 py-2 text-[12px] font-medium uppercase tracking-[0.18em] transition-colors ${
+                      className={`group relative block whitespace-nowrap px-3 py-2 text-[12px] font-medium uppercase tracking-[0.12em] 2xl:px-4 2xl:tracking-[0.18em] transition-colors ${
                         active ? "text-gold" : "text-ivory/80 hover:text-ivory"
                       }`}
                     >
@@ -220,7 +220,7 @@ export function SiteHeader() {
 
         {/* Mobile menu */}
         {menuOpen && (
-          <nav id="mobile-nav" aria-label="Primary" className="h-[calc(100svh-72px)] overflow-y-auto border-t border-ivory/10 px-5 pb-10 lg:hidden">
+          <nav id="mobile-nav" aria-label="Primary" className="h-[calc(100svh-72px)] overflow-y-auto border-t border-ivory/10 px-5 pb-10 xl:hidden">
             <ul>
               {menu.map((item, i) => (
                 <li key={item.label} className="anim-fade border-b border-ivory/10" style={{ animationDelay: `${i * 50}ms`, animationDuration: "500ms" }}>

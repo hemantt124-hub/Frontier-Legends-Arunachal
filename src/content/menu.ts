@@ -20,14 +20,18 @@ export const brand = {
   tagline: "An Archive of Arunachal Pradesh",
 };
 
+/** Shared by the menu and the hero buttons. */
+export const WATCH_URL = "https://hemantt124-hub.github.io/Mockup-Arunachal-pradesh/watch.html";
+export const READ_HREF = "#sources-research";
+
 export const menu: MenuItem[] = [
-  { label: "Watch the series", href: "https://hemantt124-hub.github.io/Mockup-Arunachal-pradesh/watch.html" },
+  { label: "Watch Frontier Legends", href: WATCH_URL },
   { label: "Timeline", href: "#timeline", section: "timeline" },
-  { label: "Read more", href: "#sources-research", section: "sources-research" },
+  { label: "Read Frontier Legends", href: READ_HREF, section: "sources-research" },
   { label: "People", href: "#people", section: "people" },
   { label: "Places", href: "#places", section: "places" },
   { label: "Explore", href: "#themes", section: "themes" },
-  { label: "ILP", href: "https://www.eilp.arunachal.gov.in/preTuristEIlpKYC", highlight: true },
+  { label: "Travel to the Frontier", href: "https://arunachaltourism.com/", highlight: true },
 ];
 
 export const isExternal = (href: string) => /^https?:\/\//.test(href);

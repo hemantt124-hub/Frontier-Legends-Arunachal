@@ -4,6 +4,7 @@ import { href } from "@/lib/path";
 
 import { useEffect, useRef, useState } from "react";
 import { hero } from "@/content/approved";
+import { READ_HREF, WATCH_URL } from "@/content/menu";
 import { heroMedia } from "@/content/demo";
 import { heroImage, src, srcSet } from "@/content/media";
 
@@ -83,6 +84,30 @@ export function Hero() {
         <div className="anim-fade mt-8 flex items-center gap-5" style={{ animationDelay: "1.2s" }}>
           <span aria-hidden className="h-px w-16 bg-gold" />
           <p className="max-w-xl text-lg text-ivory/85 md:text-xl">{hero.subheadline}</p>
+        </div>
+
+        <div className="anim-fade mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4" style={{ animationDelay: "1.6s" }}>
+          <a
+            href={WATCH_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex h-14 items-center justify-center gap-3 bg-gold px-7 text-sm font-semibold uppercase tracking-[0.18em] text-charcoal transition-colors hover:bg-parchment"
+          >
+            <span className="flex h-7 w-7 items-center justify-center rounded-full border border-charcoal/40 transition-transform duration-500 group-hover:scale-110">
+              <svg viewBox="0 0 12 12" className="ml-0.5 h-2.5 w-2.5" fill="currentColor" aria-hidden>
+                <path d="M2 1.2v9.6L10.4 6z" />
+              </svg>
+            </span>
+            Watch Frontier Legends
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
+          <a
+            href={href(READ_HREF)}
+            className="group inline-flex h-14 items-center justify-center gap-3 border border-ivory/40 bg-charcoal/30 px-7 text-sm font-semibold uppercase tracking-[0.18em] text-ivory backdrop-blur-sm transition-colors hover:border-gold hover:text-gold"
+          >
+            Read Frontier Legends
+            <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+          </a>
         </div>
 
       </div>
