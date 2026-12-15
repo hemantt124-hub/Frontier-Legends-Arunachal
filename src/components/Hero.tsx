@@ -6,7 +6,6 @@ import { useEffect, useRef, useState } from "react";
 import { hero } from "@/content/approved";
 import { heroMedia } from "@/content/demo";
 import { heroImage, src, srcSet } from "@/content/media";
-import { SearchBox } from "./SearchBox";
 
 export function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -86,9 +85,6 @@ export function Hero() {
           <p className="max-w-xl text-lg text-ivory/85 md:text-xl">{hero.subheadline}</p>
         </div>
 
-        <div className="anim-fade mt-12 max-w-2xl" style={{ animationDelay: "1.7s" }}>
-          <SearchBox />
-        </div>
       </div>
 
       {/* Bottom bar: scroll cue + media controls / asset note */}
