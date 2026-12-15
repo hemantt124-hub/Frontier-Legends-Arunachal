@@ -40,9 +40,9 @@ export const themes = {
   header: "Search by What Matters to You",
   priority: [
     {
-      slug: "world-war-ii-on-the-frontier",
-      title: "World War II on the Frontier",
-      text: "The Road, the Battalions, the Cemetery, the Sky.",
+      slug: "arunachals-freedom-fighters",
+      title: "Arunachal Pradesh's Freedom Fighters",
+      text: "Sixty heroes of the frontier",
     },
     {
       slug: "singpho-rebellion-frontier-resistance",
@@ -50,9 +50,9 @@ export const themes = {
       text: "Before 1857, They Were Already Fighting Back.",
     },
     {
-      slug: "arunachals-freedom-fighters",
-      title: "Arunachal's Freedom Fighters",
-      text: "The Sixty Names India Forgot to Teach.",
+      slug: "world-war-ii-on-the-frontier",
+      title: "World War II on the Frontier",
+      text: "The Road, the Battalions, the Cemetery, the Sky.",
     },
     {
       slug: "the-discovery-of-tea",
