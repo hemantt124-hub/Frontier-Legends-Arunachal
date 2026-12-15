@@ -9,8 +9,8 @@
  */
 
 export const hero = {
-  headline: "Frontier Legends: An Archive of Arunachal Pradesh",
-  subheadline: "Centuries of history few have ever seen. Searchable. Sourced. Alive.",
+  headline: "Arunachal Pradesh's Freedom Fighters",
+  subheadline: " Sixty heroes of the frontier ",
 } as const;
 
 export const primaryNav = [
