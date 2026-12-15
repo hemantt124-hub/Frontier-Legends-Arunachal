@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { places, primaryNav } from "@/content/approved";
-import { placeholderPlaces } from "@/content/demo";
+import { placePhotos, placeholderPlaces } from "@/content/demo";
 import { placeImages, src } from "@/content/media";
 import { href } from "@/lib/path";
 import { Placeholder } from "./Placeholder";
@@ -16,7 +16,8 @@ export function PlacesSection() {
   const [hovered, setHovered] = useState<string | null>(null);
   const place = placeholderPlaces.find((p) => p.id === selected)!;
   const index = placeholderPlaces.indexOf(place);
-  const photo = placeImages[place.id];
+  const stockPhoto = placeImages[place.id];
+  const photoSrc = placePhotos[place.id] ? href(placePhotos[place.id]) : stockPhoto ? src(stockPhoto, 900) : null;
 
   return (
     <section id="places" aria-labelledby="places-title" className="grain relative overflow-hidden bg-[#121a16]">
@@ -94,13 +95,21 @@ export function PlacesSection() {
             </div>
           </Reveal>
 
+          {/* Preload supplied place photos so switching pointers feels instant */}
+          <div aria-hidden className="hidden">
+            {Object.values(placePhotos).map((p) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={p} src={href(p)} alt="" loading="lazy" />
+            ))}
+          </div>
+
           {/* Place list + dossier */}
           <Reveal delay={200} className="flex flex-col gap-4 lg:col-span-4">
             <div key={place.id} className="anim-fade border border-ivory/12 bg-charcoal/70" style={{ animationDuration: "500ms" }}>
               <div className="relative aspect-[16/10] overflow-hidden">
-                {photo ? (
+                {photoSrc ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={src(photo, 900)} alt={place.label} className="anim-slowzoom h-full w-full object-cover" />
+                  <img src={photoSrc} alt={place.label} className="anim-slowzoom h-full w-full object-cover" />
                 ) : (
                   <Placeholder kind="Place photograph" className="h-full w-full" />
                 )}

@@ -36,6 +36,18 @@ export type PlaceholderPlace = {
  * image. Dossier content (history, photos, archival material, oral history
  * clips) is added from verified sources later.
  */
+/** Place photos supplied for the dossiers (files in public/places). */
+export const placePhotos: Record<string, string> = {
+  bomdila: "/places/bomdila.jpg",
+  ziro: "/places/ziro.jpg",
+  along: "/places/along.jpg",
+  pasighat: "/places/pasighat.jpg",
+  roing: "/places/roing.jpg",
+  tezu: "/places/tezu.jpg",
+  namsai: "/places/namsai.jpg",
+  changlang: "/places/changlang.jpg",
+};
+
 export const placeholderPlaces: PlaceholderPlace[] = [
   { id: "tawang", label: "Tawang", x: 2.2, y: 64.7 },
   { id: "bomdila", label: "Bomdila", x: 11.6, y: 72.3 },
