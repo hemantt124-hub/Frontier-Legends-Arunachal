@@ -6,7 +6,6 @@ import { useEffect, useRef, useState } from "react";
 import { hero } from "@/content/approved";
 import { heroMedia } from "@/content/demo";
 import { heroImage, src, srcSet } from "@/content/media";
-import { Credit } from "./Credit";
 import { SearchBox } from "./SearchBox";
 
 export function Hero() {
@@ -110,12 +109,7 @@ export function Hero() {
           >
             {playing ? "Pause" : "Play"} · Muted
           </button>
-        ) : (
-          <div className="max-w-[22rem] text-right text-ivory/50">
-            <Credit image={heroImage} />
-            <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-ivory/35">Approved hero film to be supplied</p>
-          </div>
-        )}
+        ) : null}
       </div>
     </section>
   );

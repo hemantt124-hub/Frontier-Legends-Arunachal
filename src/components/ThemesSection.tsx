@@ -1,7 +1,6 @@
 import { href } from "@/lib/path";
 import { primaryNav, themes } from "@/content/approved";
 import { src, srcSet, standardThemeImages, themeImages } from "@/content/media";
-import { Credit } from "./Credit";
 import { Reveal } from "./Reveal";
 import { SectionLabel } from "./SectionLabel";
 
@@ -61,7 +60,6 @@ export function ThemesSection() {
                       <span className="h-px w-8 bg-current transition-all duration-500 group-hover:w-14" />
                       Explore
                     </span>
-                    <Credit image={themeImages[t.slug]} link={false} className="mt-5 text-ivory/40" />
                   </div>
                 </div>
               </a>

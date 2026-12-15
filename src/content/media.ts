@@ -2,7 +2,7 @@
  * STOCK PHOTOGRAPHY (ILLUSTRATIVE, NOT ARCHIVAL).
  *
  * Free photographs from Unsplash (Unsplash License: free to use, no permission
- * needed; attribution given anyway). Every image here was published as taken in
+ * or on-page attribution needed). Credits are kept here for the record. Every image here was published as taken in
  * Arunachal Pradesh. They set the mood of the prototype only: they are NOT
  * archival records and must never be captioned as historical evidence.
  * Replace with approved archival / commissioned imagery when supplied.

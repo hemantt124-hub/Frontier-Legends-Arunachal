@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import { primaryNav, timeline } from "@/content/approved";
 import { eraImages, src, srcSet } from "@/content/media";
 import { href } from "@/lib/path";
-import { Credit } from "./Credit";
 import { Reveal } from "./Reveal";
 import { SectionLabel } from "./SectionLabel";
 
@@ -241,8 +240,7 @@ export function TimelineSection() {
           {/* Time rail: draggable handle, clickable stops, keyboard control */}
           <div className="absolute inset-x-0 bottom-0 z-20 border-t border-ivory/10 bg-charcoal/75 backdrop-blur-md">
             <div className="mx-auto max-w-[1440px] px-5 pb-6 pt-3 md:px-10">
-              <div className="mb-1 flex items-center justify-between gap-4">
-                <Credit image={eraImages[era.slug]} className="truncate text-ivory/45" />
+              <div className="mb-1 flex items-center justify-end gap-4">
                 <span className="hidden shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/40 md:block">
                   {Math.round(progress * 100)}% through time
                 </span>
