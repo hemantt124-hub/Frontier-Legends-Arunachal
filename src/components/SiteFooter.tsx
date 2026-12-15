@@ -1,5 +1,5 @@
 import { href } from "@/lib/path";
-import { hero, primaryNav } from "@/content/approved";
+import { brand, isExternal, menu } from "@/content/menu";
 import { Mark } from "./SiteHeader";
 
 export function SiteFooter() {
@@ -28,13 +28,20 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-[1440px] flex-col gap-10 px-5 py-14 md:flex-row md:items-start md:justify-between md:px-10">
         <div className="flex items-start gap-4 text-gold">
           <Mark className="h-11 w-11 shrink-0" />
-          <p className="max-w-xs font-display text-xl leading-snug text-ivory">{hero.headline}</p>
+          <p className="max-w-xs font-display text-xl leading-snug text-ivory">
+            {brand.name}
+            <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.28em] text-gold/80">{brand.tagline}</span>
+          </p>
         </div>
         <nav aria-label="Footer">
           <ul className="grid grid-cols-2 gap-x-12 gap-y-3 text-sm text-ivory/70">
-            {primaryNav.map((n) => (
+            {menu.map((n) => (
               <li key={n.label}>
-                <a href={href(n.href)} className="hover:text-gold">
+                <a
+                  href={isExternal(n.href) ? n.href : href(n.href)}
+                  {...(isExternal(n.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="hover:text-gold"
+                >
                   {n.label}
                 </a>
               </li>

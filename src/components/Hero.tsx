@@ -74,7 +74,7 @@ export function Hero() {
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(23,25,22,0.75)_100%)]" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-charcoal to-transparent" />
 
-      <div className="relative z-20 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-5 pb-28 pt-32 md:px-10">
+      <div className="relative z-20 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-5 pb-28 pt-36 md:px-10 lg:pt-48">
         <span aria-hidden className="anim-fade mb-10 block h-px w-24 bg-gold" style={{ animationDelay: "0.2s" }} />
 
         <h1 id="hero-title" className="anim-rise max-w-[18ch] font-display text-[clamp(2.8rem,6.4vw,6.4rem)] font-medium leading-[0.92] tracking-[-0.01em] text-ivory" style={{ animationDelay: "0.4s" }}>
