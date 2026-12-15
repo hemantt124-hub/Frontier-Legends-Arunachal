@@ -21,7 +21,7 @@ export const brand = {
 };
 
 export const menu: MenuItem[] = [
-  { label: "Watch the series", href: "/archive" },
+  { label: "Watch the series", href: "https://hemantt124-hub.github.io/Mockup-Arunachal-pradesh/watch.html" },
   { label: "Timeline", href: "#timeline", section: "timeline" },
   { label: "Read more", href: "#sources-research", section: "sources-research" },
   { label: "People", href: "#people", section: "people" },
