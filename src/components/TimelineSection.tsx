@@ -22,24 +22,12 @@ function grade(i: number): CSSProperties {
   };
 }
 
-/** Hotspot positions (percent of stage) per era: markers awaiting verified records. */
-const hotspots: [number, number][][] = [
-  [[48, 40], [62, 28], [72, 62]],
-  [[44, 55], [58, 38], [74, 48]],
-  [[50, 35], [60, 60], [74, 28]],
-  [[46, 50], [58, 32], [70, 58]],
-  [[50, 45], [62, 25], [74, 55]],
-  [[45, 35], [58, 55], [72, 40]],
-  [[48, 58], [60, 36], [73, 52]],
-];
-
 export function TimelineSection() {
   const trackRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0); // 0..1 across the whole timeline
   const [active, setActive] = useState(0);
   const [seen, setSeen] = useState<Set<number>>(() => new Set([0, 1]));
-  const [openSpot, setOpenSpot] = useState<number | null>(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [dragging, setDragging] = useState(false);
   const [reduced, setReduced] = useState(false);
@@ -82,7 +70,6 @@ export function TimelineSection() {
       [active - 1, active, active + 1].forEach((i) => i >= 0 && i < N && next.add(i));
       return next.size === s.size ? s : next;
     });
-    setOpenSpot(null);
   }, [active]);
 
   const scrollToProgress = useCallback(
@@ -204,35 +191,6 @@ export function TimelineSection() {
           >
             {era.period}
           </p>
-
-          {/* Hotspots */}
-          {hotspots[active].map(([x, y], h) => (
-            <div key={`${active}-${h}`} className="absolute z-[15] max-lg:hidden" style={{ left: `${x}%`, top: `${y}%` }}>
-              <button
-                type="button"
-                aria-expanded={openSpot === h}
-                aria-label={`Historical marker ${h + 1}`}
-                onClick={() => setOpenSpot(openSpot === h ? null : h)}
-                className="group relative -translate-x-1/2 -translate-y-1/2 p-3"
-              >
-                <span className="absolute inset-0 m-auto h-9 w-9 animate-ping rounded-full border border-gold/60 motion-reduce:animate-none" />
-                <span className="relative flex h-9 w-9 items-center justify-center rounded-full border border-gold bg-charcoal/60 backdrop-blur-sm transition-transform group-hover:scale-110">
-                  <span className="font-mono text-[11px] text-gold">{h + 1}</span>
-                </span>
-              </button>
-              {openSpot === h && (
-                <div className="anim-fade absolute left-6 top-4 w-64 border border-gold/40 bg-charcoal/90 p-4 text-left shadow-2xl backdrop-blur-md" style={{ animationDuration: "400ms" }}>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">
-                    Marker {h + 1} · {era.period}
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-ivory/75">Awaiting a verified archival record for this point in the story.</p>
-                  <button type="button" onClick={() => setOpenSpot(null)} className="mt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/50 hover:text-ivory">
-                    Close ×
-                  </button>
-                </div>
-              )}
-            </div>
-          ))}
 
           {/* Era copy */}
           <div className="pointer-events-none relative z-10 mx-auto flex h-full max-w-[1440px] flex-col justify-center px-5 pb-36 pt-24 md:px-10">
