@@ -78,3 +78,10 @@ export const standardThemeImages: Record<string, StockImage> = {
 };
 
 export const heroImage = stock.sunlitPeaks;
+
+/** Photos for place dossiers on the map (only where the photo was taken in that place). */
+export const placeImages: Record<string, StockImage> = {
+  tawang: stock.tawangBuddha,
+  roing: stock.roingRiver,
+  namsai: stock.goldenPagoda,
+};

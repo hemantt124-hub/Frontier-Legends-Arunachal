@@ -23,16 +23,30 @@ export const placeholderPeople: PlaceholderPerson[] = people.categories.flatMap(
   })),
 );
 
-export type PlaceholderPlace = { id: string; label: string };
+export type PlaceholderPlace = {
+  id: string;
+  label: string;
+  /** Pointer position on public/map-arunachal-pradesh.png, in percent (left, top). */
+  x: number;
+  y: number;
+};
 
 /**
- * Place dossier slots. Locations, coordinates and descriptions will only be
- * added from verified sources. No markers are plotted until then.
+ * Map pointers. Positions follow the place labels printed on the supplied map
+ * image. Dossier content (history, photos, archival material, oral history
+ * clips) is added from verified sources later.
  */
-export const placeholderPlaces: PlaceholderPlace[] = [1, 2, 3].map((n) => ({
-  id: `place-${n}`,
-  label: `Place dossier placeholder ${n}`,
-}));
+export const placeholderPlaces: PlaceholderPlace[] = [
+  { id: "tawang", label: "Tawang", x: 2.2, y: 64.7 },
+  { id: "bomdila", label: "Bomdila", x: 11.6, y: 72.3 },
+  { id: "ziro", label: "Ziro", x: 33.8, y: 67.5 },
+  { id: "along", label: "Along", x: 47.8, y: 43.4 },
+  { id: "pasighat", label: "Pasighat", x: 63.8, y: 48.2 },
+  { id: "roing", label: "Roing", x: 71.6, y: 40.1 },
+  { id: "tezu", label: "Tezu", x: 80.8, y: 52.1 },
+  { id: "namsai", label: "Namsai", x: 72.7, y: 61.3 },
+  { id: "changlang", label: "Changlang", x: 76.4, y: 71.7 },
+];
 
 /**
  * Hero media. Leave `videoSrc` empty until approved footage is supplied

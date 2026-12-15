@@ -1,4 +1,5 @@
 import { primaryNav, timeline, themes, people, places, sourcesResearch } from "./approved";
+import { placeholderPlaces } from "./demo";
 
 export type SearchRecord = {
   id: string;
@@ -60,6 +61,13 @@ export const searchIndex: SearchRecord[] = [
     detail: places.subheader,
     href: "#places",
   },
+  ...placeholderPlaces.map((p) => ({
+    id: `place-${p.id}`,
+    group: "Places" as const,
+    kind: "Place dossier",
+    title: p.label,
+    href: `/places/${p.id}`,
+  })),
   {
     id: "sources-intro",
     group: "Sources & Research",
