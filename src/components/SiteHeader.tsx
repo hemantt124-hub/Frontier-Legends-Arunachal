@@ -17,18 +17,18 @@ export function Mark({ className = "h-9 w-9" }: { className?: string }) {
   );
 }
 
-/** Logo: mark + wordmark. Swap for the official logo file when supplied. */
 export function Logo({ size = "lg" }: { size?: "lg" | "sm" }) {
   const lg = size === "lg";
   return (
-    <a href={href("/")} className="group flex items-center gap-3 text-gold" aria-label={`${brand.name}: ${brand.tagline}, home`}>
-      <Mark className={`${lg ? "h-8 w-8 md:h-11 md:w-11" : "h-8 w-8"} shrink-0 transition-transform duration-700 group-hover:rotate-[20deg]`} />
-      <span className="flex flex-col leading-none">
-        <span className={`font-display font-medium tracking-[0.02em] text-ivory ${lg ? "text-xl md:text-[1.9rem]" : "hidden text-lg 2xl:block"}`}>{brand.name}</span>
-        {lg && (
-          <span className="mt-1.5 hidden font-mono text-[10px] uppercase tracking-[0.32em] text-gold/80 sm:block">{brand.tagline}</span>
-        )}
-      </span>
+    <a href={href("/")} className="block shrink-0" aria-label={`${brand.name}: ${brand.tagline}, home`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={href(brand.logo)}
+        alt="Arunachal Pradesh"
+        width={162}
+        height={87}
+        className={`w-auto transition-transform duration-500 hover:scale-[1.03] ${lg ? "h-12 md:h-[66px]" : "h-10"}`}
+      />
     </a>
   );
 }
@@ -127,7 +127,7 @@ export function SiteHeader() {
           }`}
         >
           <div className="min-h-0">
-            <div className="relative mx-auto flex h-[72px] max-w-[1440px] items-center justify-center px-5 md:h-[84px] md:px-10">
+            <div className="relative mx-auto flex h-[72px] max-w-[1440px] items-center justify-center px-5 md:h-[88px] md:px-10">
               {/* Mobile menu button */}
               <button
                 type="button"

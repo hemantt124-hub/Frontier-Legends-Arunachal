@@ -18,6 +18,8 @@ export type MenuItem = {
 export const brand = {
   name: "Frontier Legends",
   tagline: "An Archive of Arunachal Pradesh",
+  /** Logo file in /public. Replace the file (same name) to update the logo everywhere. */
+  logo: "/logo-arunachal-pradesh.png",
 };
 
 /** Shared by the menu and the hero buttons. */

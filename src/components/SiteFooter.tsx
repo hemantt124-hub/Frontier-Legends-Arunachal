@@ -1,6 +1,5 @@
 import { href } from "@/lib/path";
 import { brand, isExternal, menu } from "@/content/menu";
-import { Mark } from "./SiteHeader";
 
 export function SiteFooter() {
   return (
@@ -26,8 +25,9 @@ export function SiteFooter() {
       </div>
 
       <div className="mx-auto flex max-w-[1440px] flex-col gap-10 px-5 py-14 md:flex-row md:items-start md:justify-between md:px-10">
-        <div className="flex items-start gap-4 text-gold">
-          <Mark className="h-11 w-11 shrink-0" />
+        <div className="flex items-center gap-5 text-gold">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={href(brand.logo)} alt="Arunachal Pradesh" width={162} height={87} className="h-16 w-auto shrink-0" />
           <p className="max-w-xs font-display text-xl leading-snug text-ivory">
             {brand.name}
             <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.28em] text-gold/80">{brand.tagline}</span>
