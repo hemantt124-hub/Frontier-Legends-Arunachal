@@ -9,7 +9,7 @@
  */
 
 export const hero = {
-  headline: "Frontier Legends: An Archive of Arunachal Pradesh”,
+  headline: "Frontier Legends: An Archive of Arunachal Pradesh",
   subheadline: "Centuries of history few have ever seen. Searchable. Sourced. Alive.",
 } as const;
 
