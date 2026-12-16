@@ -123,7 +123,7 @@ export function SiteHeader() {
         {/* Row 1: logo (centred). Collapses on scroll on desktop. */}
         <div
           className={`grid overflow-hidden transition-[grid-template-rows,opacity] duration-500 ease-out ${
-            compact ? "grid-rows-[0fr] opacity-0 max-xl:grid-rows-[1fr] max-xl:opacity-100" : "grid-rows-[1fr] opacity-100"
+            compact ? "grid-rows-[0fr] opacity-0 max-lg:grid-rows-[1fr] max-lg:opacity-100" : "grid-rows-[1fr] opacity-100"
           }`}
         >
           <div className="min-h-0">
@@ -131,7 +131,7 @@ export function SiteHeader() {
               {/* Mobile menu button */}
               <button
                 type="button"
-                className="absolute left-5 border border-ivory/20 p-2 text-ivory md:left-10 xl:hidden"
+                className="absolute left-5 border border-ivory/20 p-2 text-ivory md:left-10 lg:hidden"
                 aria-expanded={menuOpen}
                 aria-controls="mobile-nav"
                 aria-label="Menu"
@@ -158,7 +158,7 @@ export function SiteHeader() {
         </div>
 
         {/* Row 2: menu (desktop) */}
-        <nav aria-label="Primary" className={`hidden border-t transition-colors duration-500 xl:block ${solid ? "border-transparent" : "border-ivory/10"}`}>
+        <nav aria-label="Primary" className={`hidden border-t transition-colors duration-500 lg:block ${solid ? "border-transparent" : "border-ivory/10"}`}>
           <div className="relative mx-auto flex h-14 max-w-[1440px] items-center justify-center px-10">
             {/* Small logo + search appear here once the logo row has collapsed */}
             <div className={`absolute left-10 transition-all duration-500 ${compact ? "translate-x-0 opacity-100" : "pointer-events-none -translate-x-3 opacity-0"}`}>
@@ -220,7 +220,7 @@ export function SiteHeader() {
 
         {/* Mobile menu */}
         {menuOpen && (
-          <nav id="mobile-nav" aria-label="Primary" className="h-[calc(100svh-72px)] overflow-y-auto border-t border-ivory/10 px-5 pb-10 xl:hidden">
+          <nav id="mobile-nav" aria-label="Primary" className="h-[calc(100svh-72px)] overflow-y-auto border-t border-ivory/10 px-5 pb-10 lg:hidden">
             <ul>
               {menu.map((item, i) => (
                 <li key={item.label} className="anim-fade border-b border-ivory/10" style={{ animationDelay: `${i * 50}ms`, animationDuration: "500ms" }}>
