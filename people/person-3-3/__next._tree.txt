@@ -1,0 +1,6 @@
+:HL["/Frontier-Legends-Arunachal/_next/static/chunks/3xa0oo7wfcjjm.css","style"]
+:HC["/",""]
+:HL["/Frontier-Legends-Arunachal/logo-arunachal-pradesh.png","image"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":{"n":"slug","t":"c","k":"people/person-3-3","s":[]},"h":131168,"c":"$Q2"}]]
+0:{"b":"osJz4FRo09D92Vr5nB0cI","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
